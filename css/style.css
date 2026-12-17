@@ -16,8 +16,8 @@
  .sidebar-collapsed .sidebar-footer{border-top:2px solid var(--border)}.sidebar-collapsed .storage-status,.sidebar-collapsed .profile-row>div:not(.avatar),.sidebar-collapsed .profile-row .dots-btn{display:none}.sidebar-collapsed .profile-row{justify-content:center}
  .sidebar{background:#d9cfb4;border-right:3px solid var(--border);display:flex;flex-direction:column;padding:20px 14px 12px;min-width:0}
  .brand-row{display:flex;align-items:center;gap:10px;padding:0 4px 20px;border-bottom:3px solid var(--border);margin-bottom:14px}
- .brand-mark{width:34px;height:34px;border:3px solid var(--border);display:flex;align-items:center;justify-content:center;gap:3px;background:var(--accent)}
- .brand-glyph{display:block;width:27px;height:27px;shape-rendering:crispEdges}
+ .brand-mark{width:38px;height:38px;border:3px solid var(--border);display:flex;align-items:center;justify-content:center;gap:3px;background:var(--accent)}
+ .brand-glyph{display:block;width:30px;height:30px;shape-rendering:crispEdges}
  .brand-name{font-family:"Archivo Black",Impact,sans-serif;font-size:17px;line-height:1;text-transform:uppercase;letter-spacing:-1px}.brand-name span{color:var(--accent)}
  .brand-caption,.section-label,.eyebrow,.editor-label,.stat-label{font-family:"Courier Prime",Courier,monospace;letter-spacing:1.2px;font-size:9px;font-weight:700;color:var(--text)}
  .brand-caption{font-size:8px;margin-top:5px}
@@ -148,8 +148,8 @@
  .brand-row{display:flex;align-items:center;gap:10px}
  .brand-lockup{flex:1;min-width:0}
  .brand-line{display:flex;align-items:center;gap:10px}
- .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;letter-spacing:-.4px;text-transform:none}
- .brand-caption{font-family:"Courier Prime",Courier,monospace;font-size:8px;font-weight:600;letter-spacing:.8px;line-height:1.2}
+ .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:700;letter-spacing:-.5px;text-transform:none;line-height:1}
+ .brand-caption{display:block;text-align:center;margin-top:6px;font-family:"Courier Prime",Courier,monospace;font-size:9px;font-weight:600;letter-spacing:1px;line-height:1.2;white-space:nowrap}
  .editor-title,.empty-state h3,.editor-empty h3,.modal-title{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0;text-transform:none}
  .sidebar-collapsed .brand-row{display:flex}
  .sidebar-collapsed .brand-lockup{flex:0 0 auto}
