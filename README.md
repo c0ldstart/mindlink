@@ -50,7 +50,7 @@ No frontend framework. No build tools. Just vanilla JavaScript.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/mindlink.git
+git clone https://github.com/c0ldstart/mindlink.git
 ```
 
 ### 2. Enter the project directory
