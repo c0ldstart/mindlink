@@ -15,11 +15,10 @@
           <div class="brand-line">
             <div class="brand-mark" aria-hidden="true">
               <svg class="brand-glyph" viewBox="0 0 32 32">
-                <path d="M5 2h18l6 6v22H3V3z" fill="#efe9d7" stroke="#171717" stroke-width="2"/>
-                <path d="M9 3h13v9H9z" fill="#c43a2f" stroke="#171717" stroke-width="1.5"/>
-                <path d="M12 4v5m3-5v5m3-5v5" stroke="#efe9d7" stroke-width="1.5"/>
-                <path d="M9 17h14v10H9z" fill="#173caa" stroke="#171717" stroke-width="1.5"/>
-                <path d="M12 20h8m-8 3h5" stroke="#efe9d7" stroke-width="1.5"/>
+                <path d="M6 3h15l6 6v20H6z" fill="#f8f3e4" stroke="#171717" stroke-width="1.5"/>
+                <path d="M21 3v7h6" fill="#c43a2f" stroke="#171717" stroke-width="1.5"/>
+                <path d="M10 15h13M10 19h13M10 23h10" stroke="#173caa" stroke-width="1.5"/>
+                <path d="M10 11h7" stroke="#c43a2f" stroke-width="1.5"/>
               </svg>
             </div>
             <div class="brand-name">mind<span>link</span></div>
@@ -46,8 +45,7 @@
         </div>
       </div>
       <div class="sidebar-footer">
-        <div class="storage-status"><span class="status-dot"></span><span>Stored locally</span><span class="local-label">LOCAL</span></div>
-        <div class="profile-row"><div class="avatar">ML</div><div><strong>My workspace</strong><small>Personal knowledge base</small></div><button class="dots-btn" id="exportBtn" title="Export notes">···</button></div>
+        <div class="profile-row"><div class="avatar">ML</div><div class="profile-copy"><button class="workspace-name" id="workspaceName" type="button" title="Set workspace name">My workspace</button><small>Personal knowledge base</small></div><button class="dots-btn" id="exportBtn" title="Export notes">···</button></div>
       </div>
     </aside>
 
@@ -55,7 +53,7 @@
       <header class="topbar">
         <button class="icon-btn mobile-menu" id="openSidebar" aria-label="Open sidebar">☰</button>
         <button class="icon-btn sidebar-toggle" id="collapseSidebar" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
-        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">All notes</strong></div>
+        <div class="breadcrumbs"><strong id="breadcrumbTitle">All notes</strong></div>
         <div class="top-actions">
           <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your thoughts..." autocomplete="off"><kbd>⌘ K</kbd></div>
         </div>
@@ -94,7 +92,7 @@
     </main>
 
     <aside class="editor-panel" id="editorPanel">
-      <div class="editor-top"><span class="editor-label">NOTE EDITOR</span><div class="editor-actions"><button class="icon-btn" id="favoriteBtn" title="Toggle favorite">☆</button><button class="icon-btn" id="deleteBtn" title="Delete note">⌫</button><button class="icon-btn" id="closeEditor" title="Close editor">×</button></div></div>
+      <div class="editor-top"><span class="editor-label">NOTE EDITOR</span><div class="editor-actions"><button class="icon-btn" id="favoriteBtn" title="Toggle favorite">☆</button><button class="icon-btn" id="deleteBtn" title="Delete note" aria-label="Delete note">⌫</button><button class="icon-btn" id="closeEditor" title="Close editor">×</button></div></div>
       <div class="editor-content" id="editorContent">
         <div class="editor-empty"><div class="empty-orbit">✳</div><h3>Your canvas awaits.</h3><p>Select a note or create a new thought to start writing.</p><button class="primary-btn" id="editorNew">＋ New note</button></div>
       </div>

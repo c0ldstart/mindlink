@@ -18,7 +18,7 @@
     const notes=Store.notes(),collections=Store.collections(),edges=Store.edges();
     $("allCount").textContent=notes.length;$("statNotes").textContent=notes.length;$("statLinks").textContent=edges.length;$("statCollections").textContent=collections.length;
     $("collectionsList").innerHTML=collections.map(c=>`<button class="collection-item ${currentView==="collection"&&activeCollection===c.id?"active":""}" data-collection="${c.id}"><i class="collection-dot" style="--dot:${c.color}"></i><span class="nav-text">${esc(c.name)}</span><span class="nav-count">${notes.filter(n=>n.collection===c.id).length}</span></button>`).join("");
-    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item" data-open="${n.id}"><span class="nav-icon">☆</span><span class="nav-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
+    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item ${activeId===n.id?"active":""}" data-open="${n.id}"><span class="nav-icon">☆</span><span class="nav-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
     const list=filteredNotes(),title=currentView==="favorites"?"Favorites":currentView==="graph"?"All notes":currentView==="collection"?(collections.find(c=>c.id===activeCollection)?.name||"Collection"):"All notes";
     $("breadcrumbTitle").textContent=title;$("pageTitle").innerHTML=esc(title)+'<span class="heading-period">.</span>';$("listHeading").textContent=searchTerm?"Search results":"Recently updated";$("resultCount").textContent=`${list.length} notes`;
     $("notesList").innerHTML=list.map(n=>`<article class="note-card ${activeId===n.id?"selected":""}" data-open="${n.id}"><div class="note-card-top"><i class="note-bullet"></i><h3>${esc(n.title||"Untitled thought")}</h3><span class="note-date">${dateLabel(n.updated)}</span></div><p>${esc(n.body||"No content yet.")}</p><div class="tag-row">${n.tags.slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><div class="note-meta"><span>◈ ${edges.filter(e=>e.includes(n.id)).length} connections</span>${n.favorite?"<span>☆ Favorite</span>":""}</div></article>`).join("");
@@ -37,7 +37,7 @@
       <div class="editor-meta"><span>◷</span><span style="color:#858d9c;font-size:9px">COLLECTION</span><select id="editCollection">${collectionOptions}</select></div>
       <textarea class="editor-body" id="editBody" placeholder="Start writing. Capture the thought before it disappears...">${esc(n.body)}</textarea>
       <details class="link-section"><summary class="link-title">CONNECTED THOUGHTS <span class="disclosure-mark">＋</span></summary><div id="linkedNotes"></div><button class="link-add" id="connectNote">＋ Connect another note</button></details>
-      <div class="editor-footer"><span>UPDATED ${dateLabel(n.updated).toUpperCase()}</span><span>LOCAL · AUTOSAVED</span></div>`;
+      <div class="editor-footer"><span>UPDATED ${dateLabel(n.updated).toUpperCase()}</span></div>`;
     const save=()=>{Store.updateNote(id,{title:$("editTitle").value.trim(),body:$("editBody").value,collection:$("editCollection").value});render();renderLinked(id)};
     $("editTitle").addEventListener("input",save);$("editBody").addEventListener("input",save);$("editCollection").addEventListener("change",save);
     $("connectNote").onclick=()=>connectNote(id);renderLinked(id);render();
@@ -58,13 +58,23 @@
     const n={id:"n"+Date.now(),title:"Untitled thought",body:"",tags:[],collection:Store.collections()[0]?.id||"",favorite:false,created:Date.now(),updated:Date.now()};
     Store.addNote(n);currentView="all";activeCollection=null;render();openEditor(n.id);$("editTitle").focus();$("editTitle").select();toast("New thought created");
   }
-  function deleteActive(){if(!activeId)return;if(!confirm("Delete this note and its connections? This cannot be undone."))return;Store.deleteNote(activeId);activeId=null;$("editorPanel").classList.remove("open");render();toast("Note deleted")}
+  function deleteActive(){if(!activeId)return;const note=noteById(activeId);if(!confirm(`Delete "${note?.title||"Untitled thought"}" and its connections? This cannot be undone.`))return;Store.deleteNote(activeId);activeId=null;$("editorPanel").classList.remove("open");render();toast("Note deleted")}
   function exportData(){const blob=new Blob([Store.export()],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mindlink-backup.json";a.click();URL.revokeObjectURL(url);toast("Backup exported")}
   function setView(view,collection){currentView=view;activeCollection=collection||null;document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));render()}
   Graph.init($("cy"),id=>{if(id){openEditor(id);$("graphSelection").innerHTML=`<span class="selection-icon">◈</span><strong>${esc(noteById(id)?.title||"Selected thought")}</strong><span>· click a note to edit</span>`}else{$("graphSelection").innerHTML='<span class="selection-icon">◈</span><span>Select a node to preview a thought</span>'}});
   $("newNote").onclick=$("newNoteTop").onclick=$("emptyNew").onclick=createNote;$("editorNew").onclick=createNote;
   $("closeEditor").onclick=()=>$("editorPanel").classList.remove("open");$("deleteBtn").onclick=deleteActive;
   $("favoriteBtn").onclick=()=>{if(!activeId)return;const n=noteById(activeId);Store.updateNote(activeId,{favorite:!n.favorite});openEditor(activeId);render();toast(n.favorite?"Removed from favorites":"Added to favorites")};
+  const workspaceNameKey="mindlink-workspace-name";
+  $("workspaceName").textContent=localStorage.getItem(workspaceNameKey)||"My workspace";
+  $("workspaceName").onclick=()=>{
+    const name=prompt("Choose a workspace name:",$("workspaceName").textContent);
+    if(name===null)return;
+    const value=name.trim();
+    if(!value){toast("Workspace name cannot be empty");return}
+    $("workspaceName").textContent=value;
+    localStorage.setItem(workspaceNameKey,value);
+  };
   $("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;render()});
   $("sortSelect").onchange=render;
   document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{
