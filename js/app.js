@@ -34,7 +34,7 @@
     $("editorContent").innerHTML=`
       <div class="eyebrow">THOUGHT / ${esc(n.id.toUpperCase())}</div>
       <textarea class="editor-title" id="editTitle" rows="2" placeholder="Give this thought a title...">${esc(n.title)}</textarea>
-      <div class="editor-meta"><span>◷</span><span style="color:#858d9c;font-size:9px">COLLECTION</span><select id="editCollection">${collectionOptions}</select></div>
+      <div class="editor-meta"><span>◷</span><span class="editor-meta-label">COLLECTION</span><select id="editCollection">${collectionOptions}</select></div>
       <textarea class="editor-body" id="editBody" placeholder="Start writing. Capture the thought before it disappears...">${esc(n.body)}</textarea>
       <details class="link-section"><summary class="link-title">CONNECTED THOUGHTS <span class="disclosure-mark">＋</span></summary><div id="linkedNotes"></div><button class="link-add" id="connectNote">＋ Connect another note</button></details>
       <div class="editor-footer"><span>UPDATED ${dateLabel(n.updated).toUpperCase()}</span></div>`;
