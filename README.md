@@ -12,23 +12,23 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 
 > A personal workspace for ideas, notes, and connections.
 
-**Design philosophy:** Inspired by the simplicity of modern note-taking tools and the visual approach of knowledge graph applications.
+**Design philosophy:** MindLink uses a vintage 1990s editorial/workstation aesthetic: warm paper tones, ink-dark outlines, cobalt and rust accents, and a mix of serif display text with monospaced labels. The interface favors clear hierarchy, compact navigation, and tactile rectangular controls over gradients and decoration, keeping notes and their connections easy to scan.
 
 ---
 
 ## Features
 
-- **Interactive Knowledge Graph** — Explore your notes as connected nodes using a built-in SVG renderer.
-- **Note Management** — Create, edit, and delete thoughts from one workspace.
+- **Interactive Knowledge Graph** — Explore, select, and drag connected notes in a built-in SVG graph; pan and zoom without external libraries.
+- **Note Management** — Create, edit, favorite, and delete thoughts, with confirmation before deletion.
 - **Visual Connections** — Connect related notes to build your personal knowledge network.
 - **Collections** — Organize thoughts into collections.
 - **Favorites** — Keep important ideas within easy reach.
 - **Instant Search** — Find notes without manually browsing through them.
-- **Graph Controls** — Zoom, fit, reset, and explore your knowledge graph.
-- **Dark & Light Themes** — Switch between visual themes.
-- **Local Persistence** — Your notes are saved in your browser using localStorage.
+- **Graph Controls** — Collapse the graph section, fit or reset its layout, and zoom with Ctrl/Command + scroll.
+- **Flexible Workspace** — Collapse the sidebar, edit the workspace name, and use the slide-in note editor.
+- **Local-Only Storage** — Notes and workspace preferences stay in browser `localStorage`; no backend, API, or database is used.
 - **JSON Export** — Export your knowledge for backup or future use.
-- **Responsive Interface** — Designed to work across desktop and smaller screens.
+- **Responsive Interface** — Scrollable layout for desktop and smaller screens.
 
 ---
 
@@ -39,9 +39,10 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 | HTML5 | Application structure |
 | CSS3 | Styling and responsive layout |
 | JavaScript | Application logic and interactions |
-| localStorage | Browser-based data persistence |
+| SVG | Dependency-free knowledge graph rendering |
+| `localStorage` | Browser-based notes and preference persistence |
 
-No frontend framework. No build tools. Just vanilla JavaScript.
+No frontend framework, build tools, server, API, database, or external runtime dependencies. MindLink runs in the browser with vanilla JavaScript and browser APIs.
 
 ---
 
@@ -105,11 +106,11 @@ MindLink treats every note as a node in a graph.
 
 - Create a thought to add a new node.
 - Connect two thoughts to establish a relationship.
-- Select a node to view and edit its content.
+- Select a node or note card to open its content in the slide-in editor.
 - Use collections and favorites to organize your ideas.
-- Explore the graph to discover relationships between different thoughts.
+- Drag nodes, pan the graph, and use Ctrl/Command + scroll to zoom and explore relationships.
 
-Your data is stored locally in your browser. It is not automatically synchronized between devices or backed up to a cloud service.
+Notes and workspace preferences are stored locally in your browser. They are not synchronized between devices or backed up to a cloud service. Use JSON export to create a backup.
 
 ---
 
