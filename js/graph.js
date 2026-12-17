@@ -155,6 +155,7 @@ const Graph = (() => {
     svg.addEventListener("pointercancel",endInteraction);
 
     svg.addEventListener("wheel",event=>{
+      if(!event.ctrlKey&&!event.metaKey)return;
       event.preventDefault();
       const point=clientToSvg(event);
       const factor=event.deltaY>0?1.12:.89;
