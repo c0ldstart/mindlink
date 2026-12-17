@@ -52,7 +52,10 @@ const Graph = (() => {
     const edgeMarkup=edges.filter(e=>valid.has(e[0])&&valid.has(e[1])).map(e=>{
       const a=positions.get(e[0]),b=positions.get(e[1]);
       if(!a||!b)return "";
-      return `<line data-edge-a="${e[0]}" data-edge-b="${e[1]}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="graph-edge"/>`;
+      return `<g class="graph-link" data-edge-a="${e[0]}" data-edge-b="${e[1]}">
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="graph-edge-hit"/>
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="graph-edge"/>
+      </g>`;
     }).join("");
 
     const nodeMarkup=notes.map((n,i)=>{
@@ -75,7 +78,7 @@ const Graph = (() => {
 
     container.querySelectorAll("[data-node]").forEach(node=>{
       node.addEventListener("pointerdown",event=>{
-        event.preventEvent;
+        event.preventDefault();
         event.stopPropagation();
         const id=node.dataset.node;
         const start=clientToSvg(event);
@@ -117,8 +120,18 @@ const Graph = (() => {
           text.setAttribute("y",next.y+24);
         }
         svg.querySelectorAll(".graph-edge").forEach(edge=>{
-          if(edge.dataset.edgeA===interaction.id){edge.setAttribute("x1",next.x);edge.setAttribute("y1",next.y)}
-          if(edge.dataset.edgeB===interaction.id){edge.setAttribute("x2",next.x);edge.setAttribute("y2",next.y)}
+          const link=edge.closest(".graph-link");
+          if(!link)return;
+          const lineX1=link.querySelector("line");
+          const visibleLine=link.querySelector(".graph-edge");
+          if(link.dataset.edgeA===interaction.id){
+            lineX1.setAttribute("x1",next.x);lineX1.setAttribute("y1",next.y);
+            visibleLine.setAttribute("x1",next.x);visibleLine.setAttribute("y1",next.y);
+          }
+          if(link.dataset.edgeB===interaction.id){
+            lineX1.setAttribute("x2",next.x);lineX1.setAttribute("y2",next.y);
+            visibleLine.setAttribute("x2",next.x);visibleLine.setAttribute("y2",next.y);
+          }
         });
       }else{
         const dx=(point.x-interaction.start.x)*(viewBox.width/baseWidth);
