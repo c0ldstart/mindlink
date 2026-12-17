@@ -11,17 +11,21 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand-row">
-        <div class="brand-mark" aria-hidden="true">
-          <svg class="brand-glyph" viewBox="0 0 32 32">
-            <path d="M5 2h18l6 6v22H3V3z" fill="#efe9d7" stroke="#171717" stroke-width="2"/>
-            <path d="M9 3h13v9H9z" fill="#c43a2f" stroke="#171717" stroke-width="1.5"/>
-            <path d="M12 4v5m3-5v5m3-5v5" stroke="#efe9d7" stroke-width="1.5"/>
-            <path d="M9 17h14v10H9z" fill="#173caa" stroke="#171717" stroke-width="1.5"/>
-            <path d="M12 20h8m-8 3h5" stroke="#efe9d7" stroke-width="1.5"/>
-          </svg>
+        <div class="brand-lockup">
+          <div class="brand-line">
+            <div class="brand-mark" aria-hidden="true">
+              <svg class="brand-glyph" viewBox="0 0 32 32">
+                <path d="M5 2h18l6 6v22H3V3z" fill="#efe9d7" stroke="#171717" stroke-width="2"/>
+                <path d="M9 3h13v9H9z" fill="#c43a2f" stroke="#171717" stroke-width="1.5"/>
+                <path d="M12 4v5m3-5v5m3-5v5" stroke="#efe9d7" stroke-width="1.5"/>
+                <path d="M9 17h14v10H9z" fill="#173caa" stroke="#171717" stroke-width="1.5"/>
+                <path d="M12 20h8m-8 3h5" stroke="#efe9d7" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="brand-name">mind<span>link</span></div>
+          </div>
+          <div class="brand-caption">YOUR SECOND BRAIN</div>
         </div>
-        <div><div class="brand-name">mind<span>link</span></div><div class="brand-caption">YOUR SECOND BRAIN</div></div>
-        <button class="icon-btn sidebar-toggle" id="collapseSidebar" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
         <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close sidebar">×</button>
       </div>
       <button class="new-note-btn" id="newNote"><span>＋</span><b>New note</b><kbd>⌘ N</kbd></button>
@@ -50,6 +54,7 @@
     <main class="main-area">
       <header class="topbar">
         <button class="icon-btn mobile-menu" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <button class="icon-btn sidebar-toggle" id="collapseSidebar" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
         <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbTitle">All notes</strong></div>
         <div class="top-actions">
           <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your thoughts..." autocomplete="off"><kbd>⌘ K</kbd></div>
@@ -73,9 +78,17 @@
         </section>
 
         <section class="graph-pane" id="graphPane">
-          <div class="graph-header"><div><div class="eyebrow">THE BIG PICTURE</div><h2>Knowledge graph</h2><p>Explore how your ideas connect.</p></div><div class="graph-tools"><button class="tool-btn" id="fitGraph" title="Fit graph">Fit</button><button class="tool-btn" id="resetGraph" title="Reset layout">Reset</button></div></div>
-          <div class="graph-stage"><div id="cy"></div><div class="graph-legend"><span><i class="legend-dot purple"></i> Ideas</span><span><i class="legend-line"></i> Connections</span></div><div class="graph-hint">Drag nodes · Ctrl + scroll to zoom · Select to inspect</div></div>
-          <div class="graph-selection" id="graphSelection"><span class="selection-icon">◈</span><span>Select a node to preview a thought</span></div>
+          <details class="graph-details" id="graphDetails" open>
+            <summary class="graph-header graph-summary">
+              <div><div class="eyebrow">THE BIG PICTURE</div><h2>Knowledge graph</h2><p>Explore how your ideas connect.</p></div>
+              <span class="graph-disclosure" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="graph-content">
+              <div class="graph-tools"><button class="tool-btn" id="fitGraph" title="Fit graph">Fit</button><button class="tool-btn" id="resetGraph" title="Reset layout">Reset</button></div>
+              <div class="graph-stage"><div id="cy"></div><div class="graph-legend"><span><i class="legend-dot purple"></i> Ideas</span><span><i class="legend-line"></i> Connections</span></div><div class="graph-hint">Drag nodes · Ctrl + scroll to zoom · Select to inspect</div></div>
+              <div class="graph-selection" id="graphSelection"><span class="selection-icon">◈</span><span>Select a node to preview a thought</span></div>
+            </div>
+          </details>
         </section>
       </div>
     </main>

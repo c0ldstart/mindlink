@@ -67,10 +67,18 @@
   $("favoriteBtn").onclick=()=>{if(!activeId)return;const n=noteById(activeId);Store.updateNote(activeId,{favorite:!n.favorite});openEditor(activeId);render();toast(n.favorite?"Removed from favorites":"Added to favorites")};
   $("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;render()});
   $("sortSelect").onchange=render;
-  document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+  document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{
+    setView(b.dataset.view);
+    if(b.dataset.view==="graph")$("graphDetails").open=true;
+  });
   $("collectionsList").addEventListener("click",e=>{const b=e.target.closest("[data-collection]");if(b)setView("collection",b.dataset.collection)});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openEditor(b.dataset.open)});
   $("fitGraph").onclick=Graph.fit;$("resetGraph").onclick=Graph.reset;
+  $("graphDetails").addEventListener("toggle",()=>{
+    const collapsed=!$("graphDetails").open;
+    $("graphPane").classList.toggle("collapsed",collapsed);
+    $("contentGrid").classList.toggle("graph-collapsed",collapsed);
+  });
   $("exportBtn").onclick=exportData;
   $("addCollection").onclick=()=>$("modalBackdrop").classList.remove("hidden");$("cancelModal").onclick=()=>$("modalBackdrop").classList.add("hidden");
   $("saveCollection").onclick=()=>{const name=$("collectionName").value.trim();if(!name){$("collectionName").focus();return}Store.addCollection(name);$("collectionName").value="";$("modalBackdrop").classList.add("hidden");render();toast("Collection created")};
@@ -80,10 +88,14 @@
     const collapsed=app.classList.toggle("sidebar-collapsed");
     $("collapseSidebar").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");
     $("collapseSidebar").title=collapsed?"Expand sidebar":"Collapse sidebar";
+    $("collapseSidebar").textContent=collapsed?"›":"‹";
     localStorage.setItem("mindlink-sidebar",collapsed?"collapsed":"expanded");
   };
   if(localStorage.getItem("mindlink-sidebar")==="collapsed"){
     document.querySelector(".app-shell").classList.add("sidebar-collapsed");
+    $("collapseSidebar").setAttribute("aria-label","Expand sidebar");
+    $("collapseSidebar").title="Expand sidebar";
+    $("collapseSidebar").textContent="›";
   }
   document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="n"){e.preventDefault();createNote()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("searchInput").focus()}if(e.key==="Escape"){$("sidebar").classList.remove("open");$("editorPanel").classList.remove("open")}});
   render();
