@@ -2,6 +2,7 @@
   const $=id=>document.getElementById(id);
   let activeId=null,currentView="all",activeCollection=null,searchTerm="",toastTimer;
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeColor=value=>/^#[0-9a-f]{6}$/i.test(value)?value:"#173caa";
   const dateLabel=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})};
   const noteById=id=>Store.notes().find(n=>n.id===id);
   function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
@@ -17,11 +18,11 @@
   function render(){
     const notes=Store.notes(),collections=Store.collections(),edges=Store.edges();
     $("allCount").textContent=notes.length;$("statNotes").textContent=notes.length;$("statLinks").textContent=edges.length;$("statCollections").textContent=collections.length;
-    $("collectionsList").innerHTML=collections.map(c=>`<button class="collection-item ${currentView==="collection"&&activeCollection===c.id?"active":""}" data-collection="${c.id}"><i class="collection-dot" style="--dot:${c.color}"></i><span class="nav-text">${esc(c.name)}</span><span class="nav-count">${notes.filter(n=>n.collection===c.id).length}</span></button>`).join("");
-    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item ${activeId===n.id?"active":""}" data-open="${n.id}"><span class="nav-icon">☆</span><span class="nav-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
+    $("collectionsList").innerHTML=collections.map(c=>`<button class="collection-item ${currentView==="collection"&&activeCollection===c.id?"active":""}" data-collection="${esc(c.id)}"><i class="collection-dot" style="--dot:${safeColor(c.color)}"></i><span class="nav-text">${esc(c.name)}</span><span class="nav-count">${notes.filter(n=>n.collection===c.id).length}</span></button>`).join("");
+    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item ${activeId===n.id?"active":""}" data-open="${esc(n.id)}"><span class="nav-icon">☆</span><span class="nav-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
     const list=filteredNotes(),title=currentView==="favorites"?"Favorites":currentView==="graph"?"All notes":currentView==="collection"?(collections.find(c=>c.id===activeCollection)?.name||"Collection"):"All notes";
     $("breadcrumbTitle").textContent=title;$("pageTitle").innerHTML=esc(title)+'<span class="heading-period">.</span>';$("listHeading").textContent=searchTerm?"Search results":"Recently updated";$("resultCount").textContent=`${list.length} notes`;
-    $("notesList").innerHTML=list.map(n=>`<article class="note-card ${activeId===n.id?"selected":""}" data-open="${n.id}"><div class="note-card-top"><i class="note-bullet"></i><h3>${esc(n.title||"Untitled thought")}</h3><span class="note-date">${dateLabel(n.updated)}</span></div><p>${esc(n.body||"No content yet.")}</p><div class="tag-row">${n.tags.slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><div class="note-meta"><span>◈ ${edges.filter(e=>e.includes(n.id)).length} connections</span>${n.favorite?"<span>☆ Favorite</span>":""}</div></article>`).join("");
+    $("notesList").innerHTML=list.map(n=>`<article class="note-card ${activeId===n.id?"selected":""}" data-open="${esc(n.id)}"><div class="note-card-top"><i class="note-bullet"></i><h3>${esc(n.title||"Untitled thought")}</h3><span class="note-date">${dateLabel(n.updated)}</span></div><p>${esc(n.body||"No content yet.")}</p><div class="tag-row">${n.tags.slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><div class="note-meta"><span>◈ ${edges.filter(e=>e.includes(n.id)).length} connections</span>${n.favorite?"<span>☆ Favorite</span>":""}</div></article>`).join("");
     $("emptyState").classList.toggle("hidden",list.length!==0);$("notesList").classList.toggle("hidden",list.length===0);
     Graph.render(notes,edges,activeId);
     if(activeId&&!noteById(activeId))activeId=null;
@@ -30,7 +31,7 @@
     activeId=id;const n=noteById(id);$("editorPanel").classList.add("open");
     if(!n){$("editorContent").innerHTML=`<div class="editor-empty"><div class="empty-orbit">✳</div><h3>Your canvas awaits.</h3><p>Select a note or create a new thought to start writing.</p><button class="primary-btn" id="editorNew">New note</button></div>`;$("editorNew").onclick=createNote;return}
     $("favoriteBtn").textContent=n.favorite?"★":"☆";
-    const collectionOptions=Store.collections().map(c=>`<option value="${c.id}" ${c.id===n.collection?"selected":""}>${esc(c.name)}</option>`).join("");
+    const collectionOptions=Store.collections().map(c=>`<option value="${esc(c.id)}" ${c.id===n.collection?"selected":""}>${esc(c.name)}</option>`).join("");
     $("editorContent").innerHTML=`
       <div class="eyebrow">THOUGHT / ${esc(n.id.toUpperCase())}</div>
       <textarea class="editor-title" id="editTitle" rows="2" placeholder="Give this thought a title...">${esc(n.title)}</textarea>
@@ -45,7 +46,7 @@
   function renderLinked(id){
     const target=$("linkedNotes");if(!target)return;
     const connected=Store.edges().filter(e=>e.includes(id)).map(e=>e[0]===id?e[1]:e[0]).map(noteById).filter(Boolean);
-    target.innerHTML=connected.map(n=>`<div class="linked-note"><span>↗</span><span style="flex:1">${esc(n.title)}</span><button class="tiny-btn unlink" data-unlink="${n.id}" title="Remove connection">×</button></div>`).join("")||'<div class="muted">No connections yet. Link related thoughts.</div>';
+    target.innerHTML=connected.map(n=>`<div class="linked-note"><span>↗</span><span style="flex:1">${esc(n.title)}</span><button class="tiny-btn unlink" data-unlink="${esc(n.id)}" title="Remove connection">×</button></div>`).join("")||'<div class="muted">No connections yet. Link related thoughts.</div>';
     target.querySelectorAll("[data-unlink]").forEach(b=>b.onclick=()=>{Store.removeEdge(id,b.dataset.unlink);renderLinked(id);render();toast("Connection removed")});
   }
   function connectNote(id){

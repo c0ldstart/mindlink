@@ -26,7 +26,7 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 - **Instant Search** — Find notes without manually browsing through them.
 - **Graph Controls** — Collapse the graph section, fit or reset its layout, and zoom with Ctrl/Command + scroll.
 - **Flexible Workspace** — Collapse the sidebar, edit the workspace name, and use the slide-in note editor.
-- **Local-Only Storage** — Notes and workspace preferences stay in browser `localStorage`; no backend, API, or database is used.
+- **Local-Only Storage** — Notes and workspace preferences stay in browser `localStorage`; a Content Security Policy blocks outbound connections. No backend, API, or database is used. Stored data and exported JSON are not encrypted.
 - **JSON Export** — Export your knowledge for backup or future use.
 - **Responsive Interface** — Scrollable layout for desktop and smaller screens.
 

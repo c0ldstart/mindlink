@@ -3,6 +3,7 @@ const Graph = (() => {
   let positions=new Map(),baseWidth=520,baseHeight=360;
   let viewBox={x:0,y:0,width:520,height:360};
   let interaction=null;
+  const escAttr=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   function init(host,select){
     container=host;
@@ -52,7 +53,7 @@ const Graph = (() => {
     const edgeMarkup=edges.filter(e=>valid.has(e[0])&&valid.has(e[1])).map(e=>{
       const a=positions.get(e[0]),b=positions.get(e[1]);
       if(!a||!b)return "";
-      return `<g class="graph-link" data-edge-a="${e[0]}" data-edge-b="${e[1]}">
+      return `<g class="graph-link" data-edge-a="${escAttr(e[0])}" data-edge-b="${escAttr(e[1])}">
         <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="graph-edge-hit"/>
         <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="graph-edge"/>
       </g>`;
@@ -62,7 +63,7 @@ const Graph = (() => {
       const p=positions.get(n.id);
       const label=n.title.length>18?n.title.slice(0,16)+"…":n.title;
       const selectedClass=n.id===selected?" selected":"";
-      return `<g class="graph-node${selectedClass}" data-node="${n.id}" role="button" tabindex="0" aria-label="${String(label).replace(/"/g,"&quot")}">
+      return `<g class="graph-node${selectedClass}" data-node="${escAttr(n.id)}" role="button" tabindex="0" aria-label="${escAttr(label)}">
         <circle cx="${p.x}" cy="${p.y}" r="${n.id===selected?12:9}" fill="${colors[i%colors.length]}" stroke="#171717" stroke-width="3"/>
         <text x="${p.x}" y="${p.y+24}" text-anchor="middle">${String(label).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</text>
       </g>`;
@@ -111,7 +112,7 @@ const Graph = (() => {
         if(Math.abs(dx)+Math.abs(dy)>2)interaction.moved=true;
         const next={x:interaction.original.x+dx,y:interaction.original.y+dy};
         positions.set(interaction.id,next);
-        const node=svg.querySelector(`[data-node="${interaction.id}"]`);
+        const node=Array.from(svg.querySelectorAll("[data-node]")).find(element=>element.dataset.node===interaction.id);
         if(node){
           node.querySelector("circle").setAttribute("cx",next.x);
           node.querySelector("circle").setAttribute("cy",next.y);
