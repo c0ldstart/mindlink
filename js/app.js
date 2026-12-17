@@ -36,7 +36,7 @@
       <textarea class="editor-title" id="editTitle" rows="2" placeholder="Give this thought a title...">${esc(n.title)}</textarea>
       <div class="editor-meta"><span>◷</span><span style="color:#858d9c;font-size:9px">COLLECTION</span><select id="editCollection">${collectionOptions}</select></div>
       <textarea class="editor-body" id="editBody" placeholder="Start writing. Capture the thought before it disappears...">${esc(n.body)}</textarea>
-      <div class="link-section"><div class="link-title">CONNECTED THOUGHTS</div><div id="linkedNotes"></div><button class="link-add" id="connectNote">＋ Connect another note</button></div>
+      <details class="link-section"><summary class="link-title">CONNECTED THOUGHTS <span class="disclosure-mark">＋</span></summary><div id="linkedNotes"></div><button class="link-add" id="connectNote">＋ Connect another note</button></details>
       <div class="editor-footer"><span>UPDATED ${dateLabel(n.updated).toUpperCase()}</span><span>LOCAL · AUTOSAVED</span></div>`;
     const save=()=>{Store.updateNote(id,{title:$("editTitle").value.trim(),body:$("editBody").value,collection:$("editCollection").value});render();renderLinked(id)};
     $("editTitle").addEventListener("input",save);$("editBody").addEventListener("input",save);$("editCollection").addEventListener("change",save);
@@ -67,10 +67,10 @@
   $("favoriteBtn").onclick=()=>{if(!activeId)return;const n=noteById(activeId);Store.updateNote(activeId,{favorite:!n.favorite});openEditor(activeId);render();toast(n.favorite?"Removed from favorites":"Added to favorites")};
   $("searchInput").addEventListener("input",e=>{searchTerm=e.target.value;render()});
   $("sortSelect").onchange=render;
-  document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>{setView(b.dataset.view);if(b.dataset.view==="graph")$("graphPane").scrollIntoView({behavior:"smooth",block:"nearest"})});
+  document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>setView(b.dataset.view));
   $("collectionsList").addEventListener("click",e=>{const b=e.target.closest("[data-collection]");if(b)setView("collection",b.dataset.collection)});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openEditor(b.dataset.open)});
-  $("fitGraph").onclick=Graph.fit;$("resetGraph").onclick=Graph.reset;$("graphToggle").onclick=()=>$("graphPane").scrollIntoView({behavior:"smooth",block:"center"});
+  $("fitGraph").onclick=Graph.fit;$("resetGraph").onclick=Graph.reset;
   $("themeToggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("mindlink-theme",document.body.classList.contains("light")?"light":"dark")};
   if(!localStorage.getItem("mindlink-theme")&&localStorage.getItem("thoughtgraph-theme"))localStorage.setItem("mindlink-theme",localStorage.getItem("thoughtgraph-theme"));
   if(localStorage.getItem("mindlink-theme")==="light")document.body.classList.add("light");
