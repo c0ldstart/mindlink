@@ -17,8 +17,8 @@
   function render(){
     const notes=Store.notes(),collections=Store.collections(),edges=Store.edges();
     $("allCount").textContent=notes.length;$("statNotes").textContent=notes.length;$("statLinks").textContent=edges.length;$("statCollections").textContent=collections.length;
-    $("collectionsList").innerHTML=collections.map(c=>`<button class="collection-item ${currentView==="collection"&&activeCollection===c.id?"active":""}" data-collection="${c.id}"><i class="collection-dot" style="--dot:${c.color}"></i>${esc(c.name)}<span class="nav-count">${notes.filter(n=>n.collection===c.id).length}</span></button>`).join("");
-    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item" data-open="${n.id}"><span class="nav-icon">☆</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
+    $("collectionsList").innerHTML=collections.map(c=>`<button class="collection-item ${currentView==="collection"&&activeCollection===c.id?"active":""}" data-collection="${c.id}"><i class="collection-dot" style="--dot:${c.color}"></i><span class="nav-text">${esc(c.name)}</span><span class="nav-count">${notes.filter(n=>n.collection===c.id).length}</span></button>`).join("");
+    $("quickList").innerHTML=notes.filter(n=>n.favorite).slice(0,4).map(n=>`<button class="quick-item" data-open="${n.id}"><span class="nav-icon">☆</span><span class="nav-text" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.title)}</span></button>`).join("")||'<div class="muted" style="padding:0 10px">No favorites yet</div>';
     const list=filteredNotes(),title=currentView==="favorites"?"Favorites":currentView==="graph"?"All notes":currentView==="collection"?(collections.find(c=>c.id===activeCollection)?.name||"Collection"):"All notes";
     $("breadcrumbTitle").textContent=title;$("pageTitle").innerHTML=esc(title)+'<span class="heading-period">.</span>';$("listHeading").textContent=searchTerm?"Search results":"Recently updated";$("resultCount").textContent=`${list.length} notes`;
     $("notesList").innerHTML=list.map(n=>`<article class="note-card ${activeId===n.id?"selected":""}" data-open="${n.id}"><div class="note-card-top"><i class="note-bullet"></i><h3>${esc(n.title||"Untitled thought")}</h3><span class="note-date">${dateLabel(n.updated)}</span></div><p>${esc(n.body||"No content yet.")}</p><div class="tag-row">${n.tags.slice(0,4).map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><div class="note-meta"><span>◈ ${edges.filter(e=>e.includes(n.id)).length} connections</span>${n.favorite?"<span>☆ Favorite</span>":""}</div></article>`).join("");
@@ -78,6 +78,16 @@
   $("addCollection").onclick=()=>$("modalBackdrop").classList.remove("hidden");$("cancelModal").onclick=()=>$("modalBackdrop").classList.add("hidden");
   $("saveCollection").onclick=()=>{const name=$("collectionName").value.trim();if(!name){$("collectionName").focus();return}Store.addCollection(name);$("collectionName").value="";$("modalBackdrop").classList.add("hidden");render();toast("Collection created")};
   $("openSidebar").onclick=()=>$("sidebar").classList.add("open");$("closeSidebar").onclick=()=>$("sidebar").classList.remove("open");
+  $("collapseSidebar").onclick=()=>{
+    const app=document.querySelector(".app-shell");
+    const collapsed=app.classList.toggle("sidebar-collapsed");
+    $("collapseSidebar").setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");
+    $("collapseSidebar").title=collapsed?"Expand sidebar":"Collapse sidebar";
+    localStorage.setItem("mindlink-sidebar",collapsed?"collapsed":"expanded");
+  };
+  if(localStorage.getItem("mindlink-sidebar")==="collapsed"){
+    document.querySelector(".app-shell").classList.add("sidebar-collapsed");
+  }
   document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="n"){e.preventDefault();createNote()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("searchInput").focus()}if(e.key==="Escape"){$("sidebar").classList.remove("open");$("editorPanel").classList.remove("open")}});
   render();
 })();
