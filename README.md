@@ -40,7 +40,7 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 | CSS3 | Styling and responsive layout |
 | JavaScript | Application logic and interactions |
 | SVG | Dependency-free knowledge graph rendering |
-| `localStorage` | Browser-based notes and preference persistence |
+| LocalStorage | Browser-based notes and preference persistence |
 
 No frontend framework, build tools, backend server, API, database, or external runtime dependencies. MindLink runs in the browser with vanilla JavaScript and browser APIs.
 
