@@ -4,9 +4,9 @@ const Graph = (() => {
     onSelect=select||(()=>{});
     if(!window.cytoscape){container.innerHTML='<div class="graph-hint">Graph library unavailable. Check your internet connection.</div>';return}
     cy=cytoscape({container,elements:[],style:[
-      {selector:"node",style:{"background-color":"data(color)","label":"data(label)","color":"#d9d4e8","font-size":10,"font-family":"Inter","text-valign":"bottom","text-margin-y":8,"width":17,"height":17,"border-width":2,"border-color":"#1b1e26","overlay-opacity":0}},
-      {selector:"node:selected",style:{"border-width":3,"border-color":"#e4d7ff","width":21,"height":21}},
-      {selector:"edge",style:{"width":1.4,"line-color":"#615777","curve-style":"bezier","opacity":.7}},
+      {selector:"node",style:{"background-color":"data(color)","label":"data(label)","color":"#171717","font-size":9,"font-family":"Courier Prime","font-weight":"bold","text-valign":"bottom","text-margin-y":8,"width":18,"height":18,"border-width":2,"border-color":"#171717","overlay-opacity":0}},
+      {selector:"node:selected",style:{"border-width":3,"border-color":"#c43a2f","width":22,"height":22}},
+      {selector:"edge",style:{"width":1.5,"line-color":"#171717","curve-style":"bezier","opacity":.75}},
       {selector:".faded",style:{"opacity":.14}}
     ],layout:{name:"cose",animate:true,animationDuration:650,idealEdgeLength:100,nodeRepulsion:4200,gravity:.45},minZoom:.35,maxZoom:2.5,wheelSensitivity:.2});
     cy.on("tap","node",e=>{const n=e.target.data();onSelect(n.id)});
