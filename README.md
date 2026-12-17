@@ -18,7 +18,7 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 
 ## Features
 
-- **Interactive Knowledge Graph** — Explore your notes as connected nodes using Cytoscape.js.
+- **Interactive Knowledge Graph** — Explore your notes as connected nodes using a built-in SVG renderer.
 - **Note Management** — Create, edit, and delete thoughts from one workspace.
 - **Visual Connections** — Connect related notes to build your personal knowledge network.
 - **Collections** — Organize thoughts into collections.
@@ -39,7 +39,6 @@ Instead of keeping information trapped in isolated documents, MindLink lets you 
 | HTML5 | Application structure |
 | CSS3 | Styling and responsive layout |
 | JavaScript | Application logic and interactions |
-| Cytoscape.js | Interactive graph visualization |
 | localStorage | Browser-based data persistence |
 
 No frontend framework. No build tools. Just vanilla JavaScript.
