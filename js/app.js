@@ -71,9 +71,6 @@
   $("collectionsList").addEventListener("click",e=>{const b=e.target.closest("[data-collection]");if(b)setView("collection",b.dataset.collection)});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openEditor(b.dataset.open)});
   $("fitGraph").onclick=Graph.fit;$("resetGraph").onclick=Graph.reset;
-  $("themeToggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("mindlink-theme",document.body.classList.contains("light")?"light":"dark")};
-  if(!localStorage.getItem("mindlink-theme")&&localStorage.getItem("thoughtgraph-theme"))localStorage.setItem("mindlink-theme",localStorage.getItem("thoughtgraph-theme"));
-  if(localStorage.getItem("mindlink-theme")==="light")document.body.classList.add("light");
   $("exportBtn").onclick=exportData;
   $("addCollection").onclick=()=>$("modalBackdrop").classList.remove("hidden");$("cancelModal").onclick=()=>$("modalBackdrop").classList.add("hidden");
   $("saveCollection").onclick=()=>{const name=$("collectionName").value.trim();if(!name){$("collectionName").focus();return}Store.addCollection(name);$("collectionName").value="";$("modalBackdrop").classList.add("hidden");render();toast("Collection created")};
