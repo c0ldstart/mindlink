@@ -28,7 +28,7 @@
   }
   function openEditor(id){
     activeId=id;const n=noteById(id);$("editorPanel").classList.add("open");
-    if(!n){$("editorContent").innerHTML=`<div class="editor-empty"><div class="empty-orbit">✳</div><h3>Your canvas awaits.</h3><p>Select a note or create a new thought to start writing.</p><button class="primary-btn" id="editorNew">＋ New note</button></div>`;$("editorNew").onclick=createNote;return}
+    if(!n){$("editorContent").innerHTML=`<div class="editor-empty"><div class="empty-orbit">✳</div><h3>Your canvas awaits.</h3><p>Select a note or create a new thought to start writing.</p><button class="primary-btn" id="editorNew">New note</button></div>`;$("editorNew").onclick=createNote;return}
     $("favoriteBtn").textContent=n.favorite?"★":"☆";
     const collectionOptions=Store.collections().map(c=>`<option value="${c.id}" ${c.id===n.collection?"selected":""}>${esc(c.name)}</option>`).join("");
     $("editorContent").innerHTML=`

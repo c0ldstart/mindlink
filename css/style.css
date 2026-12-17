@@ -8,7 +8,7 @@
  .app-shell.sidebar-collapsed{grid-template-columns:88px minmax(0,1fr)}
  .sidebar-toggle{margin-left:auto;width:28px;height:28px;border-width:2px;font-family:Arial,sans-serif;font-size:18px}
  .sidebar-collapsed .brand-row{justify-content:center;padding-left:0;padding-right:0}
- .sidebar-collapsed .new-note-btn{justify-content:center;width:42px;padding:0;margin-left:2px}.sidebar-collapsed .new-note-btn b,.sidebar-collapsed .new-note-btn kbd{display:none}
+ .sidebar-collapsed .new-note-btn{justify-content:center;width:60px;padding:0 2px;margin-left:0}.sidebar-collapsed .new-note-btn b{display:block;font-size:9px;white-space:nowrap}.sidebar-collapsed .new-note-btn kbd{display:none}
  .sidebar-collapsed .section-label,.sidebar-collapsed .section-heading{display:none}
  .sidebar-collapsed .nav-item,.sidebar-collapsed .collection-item,.sidebar-collapsed .quick-item{justify-content:center;padding:5px 0;font-size:0}
  .sidebar-collapsed .nav-icon,.sidebar-collapsed .collection-dot{font-size:16px}.sidebar-collapsed .nav-count,.sidebar-collapsed .nav-text{display:none}
@@ -19,7 +19,7 @@
  .brand-caption,.section-label,.eyebrow,.editor-label,.stat-label{font-family:"Courier Prime",Courier,monospace;letter-spacing:1.2px;font-size:9px;font-weight:700;color:var(--text)}
  .brand-caption{font-size:8px;margin-top:5px}
  .new-note-btn{height:43px;border:3px solid var(--border);background:var(--accent);text-align:left;padding:0 9px;color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;margin:12px 0 16px;box-shadow:4px 4px 0 var(--border)}
- .new-note-btn>span{font-size:20px}.new-note-btn kbd{margin-left:auto;color:#fff;border:1px solid #fff;padding:1px 4px;font-size:8px}.new-note-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--border)}
+ .new-note-btn kbd{margin-left:auto;color:#fff;border:1px solid #fff;padding:1px 4px;font-size:8px}.new-note-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--border)}
  .sidebar-scroll{overflow:auto;flex:1}
  .nav-section{margin-bottom:18px}.section-label{padding:0 8px 7px;display:block;text-transform:uppercase}
  .section-heading{display:flex;align-items:center;justify-content:space-between}.tiny-btn,.dots-btn{background:none;border:0;color:var(--text);font-size:18px;padding:2px 8px}
@@ -213,3 +213,4 @@ body{font-size:14px}
 .search-wrap kbd{font-size:9px}
 .new-note-btn kbd{font-size:9px}
 @media(max-width:390px){.stat-card .stat-label{font-size:9px}}
+@media(max-width:760px){#newNoteTop span{display:inline}}
