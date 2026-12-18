@@ -1,6 +1,5 @@
 # MindLink
 
-### Your thoughts, connected.
 
 MindLink is a personal knowledge graph that helps you capture ideas, organize notes, and connect related thoughts in one interactive space.
 
